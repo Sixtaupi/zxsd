@@ -1,5 +1,5 @@
 ###### BUILD IMAGE
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS build
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
 
 # Several installs
 RUN apk update
@@ -14,7 +14,7 @@ RUN mkdir build && cd build && cmake .. && cmake --build .
 
 ###################################
 ###### FINAL IMAGE
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 RUN apk update && \
     apk add --no-cache build-base=0.5-r4 cmake=4.2.3-r0 libstdc++=15.2.0-r5 python3=3.14.10-r2 py3-pip=26.1.2-r1
 
